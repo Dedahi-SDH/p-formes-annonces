@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Listes des annonces{% endblock %}
+<a href=""></a>
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        {% for annonce in annonces %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if annonce.image %}
+                        <img src="{{ annonce.image.url }}" class="card-img-top" alt="Image de l'annonce">
+                    {% else %}
+                        <img src="{% static 'images/default.png' %}" class="card-img-top" alt="Image par défaut">
+                    {% endif %}
+                    <div class="card-body mt-3">
+                        <h5 class="card-title">{{ annonce.titre }}</h5>
+                        <p class="card-text fw-bold text-primary">{{ annonce.prix }} MRU</p>
+                        {% if annonce.statut == 'En attente' %}
+                            <span class="badge bg-secondary mt-3">{{ annonce.statut }}</span>
+                        {% elif annonce.statut == 'Validé' %}
+                            <span class="badge bg-warning text-dark mt-3">{{ annonce.statut }}</span>
+                        {% else %}
+                            <span class="badge bg-danger mt-3">{{ annonce.statut }}</span>
+                        {% endif %}
+                        <p class="card-text text-muted mt-3">{{ annonce.descritpion }}</p>
+                        <p class="card-text mt-3"><span>{{ annonce.categorie.nom }}</span></p>
+                        <a href="{% url 'modifier' annonce.Article_id %}" type="button" class="btn btn-outline-primary" title="Modifier">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <a href="{% url 'valider_rejeter' annonce.Article_id %}" type="button" class="btn btn-outline-primary" title="valider_rejeter">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <a href="{% url 'supprimer' annonce.Article_id %}" type="button" class="btn btn-outline-danger" title="Supprimer">
+                            <i class="bi bi-trash"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
